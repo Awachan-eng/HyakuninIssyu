@@ -623,16 +623,16 @@ footer {
 .poem-card {
   min-width: 0;
   width: 100%;
-  height: 110px;
-  min-height: 110px;
-  padding: 8px 3px;
+  height: 82px;
+  min-height: 82px;
+  padding: 5px 3px;
   border: 1px solid #a78a4b;
   border-radius: 3px;
   background: linear-gradient(145deg, #f2e5c3, #d5c294);
   color: #26372a;
   font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.4;
   writing-mode: vertical-rl;
   text-orientation: mixed;
   cursor: pointer;
