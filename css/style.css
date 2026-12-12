@@ -1,0 +1,122 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #244638 0%, #102820 65%, #080f0c 100%);
+  color: #f5e8c5;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN",
+    "Noto Serif JP", serif;
+}
+
+.home {
+  width: min(100%, 600px);
+  min-height: 100vh;
+  margin: auto;
+  padding: 65px 24px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-area {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.subtitle {
+  color: #c5a65a;
+  font-family: serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: 58px;
+  font-weight: normal;
+  letter-spacing: 12px;
+  margin: 25px 0 5px;
+  color: #e9cc82;
+  text-shadow: 0 0 20px #b28c3e55;
+}
+
+.english-title {
+  color: #c5a65a;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+
+.gold-line {
+  width: 130px;
+  height: 1px;
+  margin: 25px auto;
+  background: linear-gradient(
+    to right,
+    transparent,
+    #d8b45f,
+    transparent
+  );
+}
+
+.description {
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+.menu {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.menu-button {
+  width: 100%;
+  min-height: 105px;
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #1b382c, #10251d);
+  border: 1px solid #a78a4b;
+  border-radius: 5px;
+  color: #f5e8c5;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.menu-button:active {
+  background: #345440;
+  transform: scale(0.98);
+}
+
+.menu-icon {
+  grid-row: 1 / 3;
+  font-size: 28px;
+  text-align: center;
+  color: #d8b45f;
+}
+
+.menu-name {
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.menu-description {
+  font-size: 11px;
+  color: #c2b58e;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 40px;
+  color: #a99b76;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
