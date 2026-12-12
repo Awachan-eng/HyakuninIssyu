@@ -11,7 +11,6 @@
 <body>
   <main class="app">
 
-    <!-- ホーム画面 -->
     <section id="homeScreen" class="screen active">
       <header class="title-area">
         <p class="subtitle">THE CLASSIC JAPANESE POETRY GAME</p>
@@ -27,13 +26,11 @@
           <span class="menu-name">CPU対戦</span>
           <span class="menu-description">全8面・64ステージを攻略</span>
         </button>
-
         <button class="menu-button" onclick="showComingSoon('スコアアタック')">
           <span class="menu-icon">🏆</span>
           <span class="menu-name">スコアアタック</span>
           <span class="menu-description">最高得点を目指せ</span>
         </button>
-
         <button class="menu-button" onclick="showComingSoon('百首図鑑')">
           <span class="menu-icon">📜</span>
           <span class="menu-name">百首図鑑</span>
@@ -41,17 +38,12 @@
         </button>
       </section>
 
-      <footer>
-        <p>百人一首の世界へようこそ</p>
-      </footer>
+      <footer><p>百人一首の世界へようこそ</p></footer>
     </section>
 
-    <!-- CPU対戦・面選択画面 -->
     <section id="cpuMapScreen" class="screen">
       <header class="page-header">
-        <button class="back-button" onclick="showScreen('homeScreen')">
-          ← ホーム
-        </button>
+        <button class="back-button" onclick="showScreen('homeScreen')">← ホーム</button>
         <p class="subtitle">CPU BATTLE MODE</p>
         <h2>面・ステージ選択</h2>
         <p class="page-description">全8面、64の戦いに挑め。</p>
@@ -69,18 +61,14 @@
       </div>
 
       <div id="areaList" class="area-list"></div>
-
       <button class="secondary-button full-button" onclick="showScreen('homeScreen')">
         ホームに戻る
       </button>
     </section>
 
-    <!-- ステージ詳細画面 -->
     <section id="stageDetailScreen" class="screen">
       <header class="page-header">
-        <button class="back-button" onclick="openCpuMap()">
-          ← ステージ選択
-        </button>
+        <button class="back-button" onclick="openCpuMap()">← ステージ選択</button>
         <p class="subtitle">STAGE INFORMATION</p>
         <h2 id="stageTitle">第一面 第一ステージ</h2>
       </header>
@@ -88,85 +76,129 @@
       <div class="stage-detail-card">
         <p class="detail-label">対戦相手</p>
         <p id="opponentName" class="opponent-name">見習い歌人</p>
-
         <div class="detail-divider"></div>
-
         <div class="detail-row">
-          <span>対戦形式</span>
-          <strong id="matchType">50枚勝負</strong>
+          <span>対戦形式</span><strong id="matchType">50枚勝負</strong>
         </div>
         <div class="detail-row">
-          <span>ステージ</span>
-          <strong id="detailStageNumber">1 - 1</strong>
+          <span>ステージ</span><strong id="detailStageNumber">1 - 1</strong>
         </div>
         <div class="detail-row">
-          <span>難易度</span>
-          <strong id="difficultyText">初級</strong>
+          <span>難易度</span><strong id="difficultyText">初級</strong>
         </div>
       </div>
 
-      <p id="stageNotice" class="stage-notice">
-        対戦の準備ができています。
-      </p>
-
-      <button id="startBattleButton" class="primary-button full-button" onclick="startBattle()">
-        対戦準備へ
-      </button>
-
-      <button class="secondary-button full-button" onclick="openCpuMap()">
-        ステージ選択に戻る
-      </button>
+      <p id="stageNotice" class="stage-notice">対戦の準備ができています。</p>
+      <button class="primary-button full-button" onclick="startBattle()">対戦開始</button>
+      <button class="secondary-button full-button" onclick="openCpuMap()">ステージ選択に戻る</button>
     </section>
 
-    <!-- 対戦準備画面 -->
-    <section id="battleReadyScreen" class="screen">
-      <header class="page-header">
-        <button class="back-button" onclick="showScreen('stageDetailScreen')">
-          ← 戻る
-        </button>
-        <p class="subtitle">BATTLE PREPARATION</p>
-        <h2>対戦準備</h2>
+    <!-- 対戦画面 -->
+    <section id="battleScreen" class="screen">
+      <header class="battle-header">
+        <button class="back-button" onclick="confirmExitBattle()">← 中断</button>
+        <p class="subtitle">HYAKUNIN ISSHU BATTLE</p>
+        <h2 id="battleStageTitle">第一面 第一ステージ</h2>
       </header>
 
-      <div class="stage-detail-card">
-        <p class="detail-label">今回の対戦</p>
-        <p id="readyStageTitle" class="opponent-name">第一面 第一ステージ</p>
-        <div class="detail-divider"></div>
-        <div class="detail-row">
-          <span>対戦相手</span>
-          <strong id="readyOpponent">見習い歌人</strong>
+      <div class="score-board">
+        <div class="score-player">
+          <p>あなた</p>
+          <strong id="playerScore">0</strong>
+          <span>POINT</span>
+          <small>コンボ <b id="playerCombo">0</b></small>
         </div>
-        <div class="detail-row">
-          <span>使用する札</span>
-          <strong id="readyCardCount">50枚</strong>
-        </div>
-        <div class="detail-row">
-          <span>初期配置</span>
-          <strong id="readyFieldCount">25枚</strong>
+        <div class="score-divider">VS</div>
+        <div class="score-cpu">
+          <p>CPU</p>
+          <strong id="cpuScore">0</strong>
+          <span>POINT</span>
+          <small>コンボ <b id="cpuCombo">0</b></small>
         </div>
       </div>
 
-      <div class="notice-panel">
-        <p class="notice-title">対戦ルール</p>
-        <p>読み上げられる上の句を聞き、対応する下の句の札をタップします。</p>
-        <p>連続して札を取ると、獲得ポイントが増加します。</p>
+      <div class="battle-status">
+        <div>
+          <span>残り札</span>
+          <strong id="remainingCount">50</strong>
+        </div>
+        <div>
+          <span>取得枚数</span>
+          <strong id="takenCount">0</strong>
+        </div>
+        <div>
+          <span>お手つき</span>
+          <strong id="mistakeCount">0</strong>
+        </div>
+      </div>
+
+      <div class="reading-panel">
+        <p class="reading-label">読み上げ</p>
+        <p id="readingText">読み上げ開始ボタンを押してください。</p>
+        <p id="readingSubText" class="reading-subtext">
+          読み上げられた歌に対応する札を選びます。
+        </p>
+        <button id="readButton" class="primary-button read-button" onclick="readCurrentPoem()" disabled>
+          <span id="readButtonText">読み上げ機能準備中</span>
+        </button>
+      </div>
+
+      <div id="penaltyMessage" class="penalty-message" aria-live="polite"></div>
+
+      <div class="field-heading">
+        <span>札の配置</span>
+        <span id="fieldCount">25枚</span>
+      </div>
+
+      <div id="cardField" class="card-field">
+        <div class="card-placeholder">札データを準備しています</div>
+      </div>
+
+      <p class="battle-help">
+        読み上げられた歌の下の句に対応する札をタップします。
+      </p>
+    </section>
+
+    <!-- 対戦結果画面 -->
+    <section id="resultScreen" class="screen">
+      <header class="page-header">
+        <p class="subtitle">BATTLE RESULT</p>
+        <h2 id="resultTitle">対戦結果</h2>
+      </header>
+
+      <div class="result-card">
+        <p id="resultMessage" class="result-message">対戦が終了しました。</p>
+        <div class="result-score-row">
+          <div>
+            <span>あなた</span>
+            <strong id="resultPlayerScore">0</strong>
+          </div>
+          <span class="result-vs">VS</span>
+          <div>
+            <span>CPU</span>
+            <strong id="resultCpuScore">0</strong>
+          </div>
+        </div>
+        <div class="detail-divider"></div>
+        <div class="detail-row">
+          <span>取得枚数</span><strong id="resultTaken">0枚</strong>
+        </div>
+        <div class="detail-row">
+          <span>お手つき</span><strong id="resultMistakes">0回</strong>
+        </div>
       </div>
 
       <p class="development-note">
-        対戦画面は次の工程で実装します。
+        今回は対戦画面の動作確認用です。正式な勝敗・報酬処理は次の工程で実装します。
       </p>
 
-      <button class="secondary-button full-button" onclick="openCpuMap()">
-        ステージ選択に戻る
-      </button>
+      <button class="primary-button full-button" onclick="openCpuMap()">ステージ選択に戻る</button>
+      <button class="secondary-button full-button" onclick="showScreen('homeScreen')">ホームに戻る</button>
     </section>
 
-    <!-- 開発中の案内 -->
     <section id="comingSoonScreen" class="screen">
       <header class="page-header">
-        <button class="back-button" onclick="showScreen('homeScreen')">
-          ← ホーム
-        </button>
+        <button class="back-button" onclick="showScreen('homeScreen')">← ホーム</button>
         <p class="subtitle">COMING SOON</p>
         <h2 id="comingSoonTitle">開発中</h2>
       </header>
@@ -174,9 +206,7 @@
         <p>このモードは現在開発中です。</p>
         <p>完成までお待ちください。</p>
       </div>
-      <button class="secondary-button full-button" onclick="showScreen('homeScreen')">
-        ホームに戻る
-      </button>
+      <button class="secondary-button full-button" onclick="showScreen('homeScreen')">ホームに戻る</button>
     </section>
 
   </main>
