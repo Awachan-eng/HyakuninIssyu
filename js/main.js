@@ -227,15 +227,12 @@ function renderPoemCards() {
   currentMatch.fieldPoems.forEach(poem => {
     const card = document.createElement("div");
 
-    // 漢字交じりの表示用データを優先する
-    const displayText = poem.lowerDisplay || poem.lower;
-
     card.className = "poem-card";
-    card.textContent = displayText;
+    card.textContent = poem.lower;
     card.dataset.poemId = poem.id;
     card.setAttribute(
       "aria-label",
-      `${poem.id}番 ${displayText}`
+      `${poem.id}番 ${poem.lower}`
     );
 
     field.appendChild(card);
