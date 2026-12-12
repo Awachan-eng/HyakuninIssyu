@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102820">
+  <title>百人一首 - HYAKUNIN ISSHU</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="home">
+    <header class="title-area">
+      <p class="subtitle">THE CLASSIC JAPANESE POETRY GAME</p>
+      <h1>百人一首</h1>
+      <p class="english-title">HYAKUNIN ISSHU</p>
+      <div class="gold-line"></div>
+      <p class="description">
+        百の歌を極め、勝利をつかめ。
+      </p>
+    </header>
+
+    <section class="menu">
+      <button class="menu-button" onclick="startMode('cpu')">
+        <span class="menu-icon">⚔</span>
+        <span class="menu-name">CPU対戦</span>
+        <span class="menu-description">全8面・64ステージを攻略</span>
+      </button>
+
+      <button class="menu-button" onclick="startMode('score')">
+        <span class="menu-icon">🏆</span>
+        <span class="menu-name">スコアアタック</span>
+        <span class="menu-description">最高得点を目指せ</span>
+      </button>
+
+      <button class="menu-button" onclick="startMode('collection')">
+        <span class="menu-icon">📜</span>
+        <span class="menu-name">百首図鑑</span>
+        <span class="menu-description">百人一首を学ぼう</span>
+      </button>
+    </section>
+
+    <footer>
+      <p>百人一首の世界へようこそ</p>
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
