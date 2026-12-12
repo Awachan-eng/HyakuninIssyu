@@ -22,7 +22,6 @@ function showScreen(screenId) {
   });
 
   document.getElementById(screenId).classList.add("active");
-
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -144,7 +143,6 @@ function getDifficulty(area, stage) {
   return "最上級";
 }
 
-// 配列をランダムに並べ替える
 function shuffleArray(array) {
   const shuffled = [...array];
 
@@ -156,11 +154,9 @@ function shuffleArray(array) {
   return shuffled;
 }
 
-// 対戦画面を開始する
 function startBattle() {
   if (!selectedStage) return;
 
-  // 百首データの読み込み確認
   if (!Array.isArray(window.poems) || window.poems.length !== 100) {
     alert("百人一首のデータを正しく読み込めませんでした。");
     return;
@@ -172,7 +168,6 @@ function startBattle() {
   const totalCards = isBoss ? 100 : 50;
   const initialField = isBoss ? 50 : 25;
 
-  // 使用する歌をランダムに選択
   const selectedPoems = shuffleArray(window.poems).slice(0, totalCards);
 
   currentMatch = {
@@ -186,11 +181,7 @@ function startBattle() {
     cpuCombo: 0,
     takenCount: 0,
     mistakeCount: 0,
-
-    // 最初に盤面へ置く札
     fieldPoems: selectedPoems.slice(0, initialField),
-
-    // 盤面に補充するための残り札
     reservePoems: selectedPoems.slice(initialField)
   };
 
@@ -227,7 +218,6 @@ function startBattle() {
   showScreen("battleScreen");
 }
 
-// 盤面に実際の百人一首を表示する
 function renderPoemCards() {
   const field = document.getElementById("cardField");
   field.innerHTML = "";
@@ -237,12 +227,15 @@ function renderPoemCards() {
   currentMatch.fieldPoems.forEach(poem => {
     const card = document.createElement("div");
 
+    // 漢字交じりの表示用データを優先する
+    const displayText = poem.lowerDisplay || poem.lower;
+
     card.className = "poem-card";
-    card.textContent = poem.lower;
+    card.textContent = displayText;
     card.dataset.poemId = poem.id;
     card.setAttribute(
       "aria-label",
-      `${poem.id}番 ${poem.lower}`
+      `${poem.id}番 ${displayText}`
     );
 
     field.appendChild(card);
@@ -252,13 +245,11 @@ function renderPoemCards() {
     `${currentMatch.fieldPoems.length}枚`;
 }
 
-// 読み上げ機能は次の工程で実装
 function readCurrentPoem() {
   document.getElementById("readingText").textContent =
     "読み上げ機能は準備中です。";
 }
 
-// 対戦中断の確認
 function confirmExitBattle() {
   const shouldExit = confirm(
     "対戦を中断してステージ選択に戻りますか？"
@@ -270,7 +261,6 @@ function confirmExitBattle() {
   }
 }
 
-// 対戦結果画面の表示処理
 function showBattleResult() {
   if (!currentMatch) return;
 
