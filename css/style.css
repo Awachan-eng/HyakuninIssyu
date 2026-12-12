@@ -16,11 +16,9 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at center, #244638 0%, var(--green) 65%, var(--deep-green) 100%);
+  background: radial-gradient(ellipse at center, #244638 0%, var(--green) 65%, var(--deep-green) 100%);
   color: var(--text);
-  font-family: "Yu Mincho", "Hiragino Mincho ProN",
-    "Noto Serif JP", serif;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
 }
 
 button {
@@ -113,7 +111,6 @@ h1 {
   color: var(--text);
   text-align: left;
   cursor: pointer;
-  transition: 0.2s;
 }
 
 .menu-button:active,
@@ -149,15 +146,13 @@ footer {
   text-align: center;
 }
 
-/* 共通ヘッダー */
-
 .page-header {
-  position: relative;
   text-align: center;
   padding: 20px 0 25px;
 }
 
-.page-header h2 {
+.page-header h2,
+.battle-header h2 {
   color: var(--light-gold);
   font-size: 27px;
   font-weight: normal;
@@ -181,8 +176,6 @@ footer {
   font-size: 12px;
   cursor: pointer;
 }
-
-/* 攻略状況 */
 
 .progress-panel {
   padding: 18px;
@@ -225,8 +218,6 @@ footer {
   transition: width 0.3s;
 }
 
-/* 面一覧 */
-
 .area-list {
   display: flex;
   flex-direction: column;
@@ -264,7 +255,6 @@ footer {
 .area-status {
   color: var(--muted);
   font-size: 10px;
-  white-space: nowrap;
 }
 
 .stage-grid {
@@ -319,7 +309,7 @@ footer {
 }
 
 .stage-button.boss .stage-caption {
-  color: #d8b45f;
+  color: var(--gold);
 }
 
 .stage-button.boss.locked {
@@ -327,9 +317,8 @@ footer {
   background: #211d16;
 }
 
-/* ステージ詳細 */
-
-.stage-detail-card {
+.stage-detail-card,
+.result-card {
   margin: 15px 0 20px;
   padding: 25px 20px;
   border: 1px solid var(--gold);
@@ -388,8 +377,6 @@ footer {
   text-align: center;
 }
 
-/* ボタン */
-
 .primary-button,
 .secondary-button {
   min-height: 50px;
@@ -418,8 +405,6 @@ footer {
   margin: 12px 0;
 }
 
-/* 対戦準備・案内 */
-
 .notice-panel {
   margin: 20px 0;
   padding: 20px;
@@ -431,22 +416,8 @@ footer {
   line-height: 1.9;
 }
 
-.notice-title {
-  margin: 0 0 10px;
-  color: var(--light-gold);
-  font-size: 16px;
-  letter-spacing: 2px;
-}
-
 .notice-panel p {
   margin: 8px 0;
-}
-
-.development-note {
-  margin: 25px 0;
-  color: var(--light-gold);
-  font-size: 13px;
-  text-align: center;
 }
 
 .coming-soon-panel {
@@ -454,7 +425,270 @@ footer {
   text-align: center;
 }
 
-/* 小さなスマホ */
+.development-note {
+  margin: 25px 0;
+  color: var(--light-gold);
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* 対戦画面 */
+
+.battle-header {
+  text-align: center;
+  padding: 5px 0 15px;
+}
+
+.battle-header .back-button {
+  margin-bottom: 15px;
+}
+
+.battle-header h2 {
+  font-size: 20px;
+}
+
+.score-board {
+  display: grid;
+  grid-template-columns: 1fr 45px 1fr;
+  align-items: center;
+  padding: 15px 8px;
+  border: 1px solid #9b8048;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #1c3b2d, #0d2118);
+  text-align: center;
+}
+
+.score-player,
+.score-cpu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.score-player p,
+.score-cpu p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.score-player strong,
+.score-cpu strong {
+  color: var(--light-gold);
+  font-size: 34px;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-player span,
+.score-cpu span {
+  color: #b49b60;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.score-player small,
+.score-cpu small {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.score-player small b,
+.score-cpu small b {
+  color: var(--light-gold);
+  font-size: 14px;
+}
+
+.score-divider {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.battle-status {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 12px 0;
+  padding: 12px 5px;
+  border-top: 1px solid #806d42;
+  border-bottom: 1px solid #806d42;
+  background: #0b1d15aa;
+  text-align: center;
+}
+
+.battle-status div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.battle-status span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.battle-status strong {
+  color: var(--light-gold);
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.reading-panel {
+  margin: 15px 0;
+  padding: 17px 13px;
+  border: 1px solid #a78a4b;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #183528, #0b1b14);
+  text-align: center;
+}
+
+.reading-label {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+#readingText {
+  min-height: 48px;
+  margin: 0;
+  color: var(--light-gold);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.reading-subtext {
+  margin: 8px 0 13px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.read-button {
+  width: 100%;
+  max-width: 260px;
+  min-height: 43px;
+  font-size: 12px;
+}
+
+.read-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.penalty-message {
+  min-height: 25px;
+  margin: 5px 0;
+  color: #f0b36b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.field-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 0 10px;
+  color: var(--light-gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.field-heading span:last-child {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.card-field {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  padding: 12px;
+  border: 1px solid #8b7848;
+  border-radius: 5px;
+  background: #081710;
+}
+
+.card-placeholder {
+  grid-column: 1 / -1;
+  padding: 35px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.poem-card {
+  min-width: 0;
+  min-height: 100px;
+  padding: 8px 3px;
+  border: 1px solid #a78a4b;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #f2e5c3, #d5c294);
+  color: #26372a;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 12px;
+  line-height: 1.7;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.poem-card:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.poem-card.selected {
+  border: 2px solid #e3b94f;
+  box-shadow: 0 0 10px #d8b45f88;
+}
+
+.battle-help {
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.result-message {
+  color: var(--light-gold);
+  font-size: 21px;
+  letter-spacing: 3px;
+}
+
+.result-score-row {
+  display: grid;
+  grid-template-columns: 1fr 35px 1fr;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.result-score-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-score-row span:not(.result-vs) {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.result-score-row strong {
+  color: var(--light-gold);
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.result-vs {
+  color: var(--gold);
+  font-size: 12px;
+}
 
 @media (max-width: 360px) {
   .app {
@@ -473,5 +707,15 @@ footer {
 
   .stage-button {
     min-height: 58px;
+  }
+
+  .card-field {
+    gap: 5px;
+    padding: 7px;
+  }
+
+  .poem-card {
+    min-height: 85px;
+    font-size: 10px;
   }
 }
